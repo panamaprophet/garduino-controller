@@ -22,6 +22,6 @@ namespace core {
 
             Network();
 
-            void connect(const char* ssid, const char* password);
+            bool connect(const char* ssid, const char* password);
     };
 }

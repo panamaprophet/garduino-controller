@@ -30,3 +30,21 @@ core::Config::Config() {
 
     json.clear();
 };
+
+void core::Config::save() {
+    JsonDocument json;
+
+    json["controllerId"] = controllerId;
+    json["host"] = host;
+
+    json["wifi"]["ssid"] = ssid;
+    json["wifi"]["password"] = password;
+
+    json["pins"]["fan"] = pinFan;
+    json["pins"]["light"] = pinLight;
+    json["pins"]["sensor"] = pinSensor;
+
+    auto file = LittleFS.open(CONFIG_PATH, "w");
+    serializeJson(json, file);
+    file.close();
+}
