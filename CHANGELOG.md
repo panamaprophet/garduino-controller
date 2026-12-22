@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/panamaprophet/garduino-controller/compare/v2.0.0...v2.1.0) (2026-12-22)
+
+
+### Features
+
+* wifi setup portal ([#10](https://github.com/panamaprophet/garduino-controller/issues/10)) ([c01736f](https://github.com/panamaprophet/garduino-controller/commit/c01736f6c738a72543cb3b8f964e871e76f4df0b))
+
 ## 2.0.0 (2026-11-23)
 
 
