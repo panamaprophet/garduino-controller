@@ -2,6 +2,7 @@
 
 #include <core/logger/logger.h>
 #include <core/config/config.h>
+#include <core/config/portal.h>
 #include <core/network/network.h>
 #include <core/mqtt/mqtt.h>
 #include <core/time/time.h>

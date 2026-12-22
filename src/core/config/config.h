@@ -18,5 +18,7 @@ namespace core {
             int pinSensor;
 
             Config();
+
+            void save();
     };
 }

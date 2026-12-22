@@ -52,7 +52,7 @@ void core::Network::loadClientCertificate() {
     client.setClientRSACert(clientCertificate.get(), privateKey.get());
 };
 
-void core::Network::connect(const char* ssid, const char* password) {
+bool core::Network::connect(const char* ssid, const char* password) {
     WiFi.setAutoReconnect(true);
     WiFi.mode(WIFI_STA);
     WiFi.begin(ssid, password);
@@ -67,9 +67,11 @@ void core::Network::connect(const char* ssid, const char* password) {
 
         if (elapsed >= CONNECTION_TIMEOUT_MS) {
             Logger::error("network", "connection timeout");
-            return;
+            return false;
         }
     }
 
     Logger::info("network", "connected (%s)", WiFi.localIP().toString().c_str());
+
+    return true;
 };

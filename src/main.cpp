@@ -44,7 +44,10 @@ void setup() {
     core::Logger::begin();
     core::Logger::info("firmware", "version: %s", core::Firmware::version);
 
-    network.connect(config.ssid, config.password);
+    if (!network.connect(config.ssid, config.password)) {
+        core::ConfigPortal portal(config);
+        portal.run();
+    }
 
     core::Time::sync();
 

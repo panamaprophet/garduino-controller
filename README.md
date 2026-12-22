@@ -31,7 +31,7 @@ Connection status is not published by the firmware: AWS IoT reports connects and
 
 ### Core
 
-- `core/config`: reads `config.json` from the filesystem: Wi-Fi credentials, IoT endpoint, controllerId and pins.
+- `core/config`: reads and saves `config.json` on the filesystem: Wi-Fi credentials, IoT endpoint, controllerId and pins. `portal` serves the Wi-Fi setup page when Wi-Fi fails at boot.
 - `core/network`: Wi-Fi and the TLS client, with certificates loaded from the filesystem.
 - `core/mqtt`: PubSubClient wrapper that reconnects every 5 seconds while offline and resubscribes.
 - `core/protocol`: the `Protocol` base that every protocol version implements: it stamps outgoing messages with the version, parses incoming JSON and holds the shared dependencies. `v2/` implements device protocol v2: requests settings on every connect, publishes `boot` once, telemetry every 10 minutes and module changes, and handles settings and commands.
@@ -70,6 +70,12 @@ A module implements `name()`, `apply(settings)` and `getStatus()`, and calls `ch
     ```
 
 Requires [jq](https://jqlang.org/).
+
+## Changing Wi-Fi
+
+If the controller cannot join Wi-Fi within 15 seconds of booting, it opens an open access point named `garduino-setup`. Join it from a phone, enter the network and password in the page that opens (or at `http://192.168.4.1`) and press save: the credentials are saved to `config.json` and the controller reboots with them. A wrong password opens the page again after the next boot. If nobody opens the page within 3 minutes, the controller reboots and tries again.
+
+The portal opens only at boot: after changing the network, power-cycle the controller.
 
 ## Development
 
